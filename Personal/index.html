@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Zunera 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(to bottom,#0d1b2a,#1b263b,#415a77);
+    text-align:center;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* MOON */
+.moon{
+    position:fixed;
+    top:60px;
+    right:80px;
+    width:120px;
+    height:120px;
+    background:radial-gradient(circle,#ffffff,#dddddd,transparent);
+    border-radius:50%;
+    box-shadow:0 0 60px white;
+    transition:all 2s ease;
+}
+
+.moon-glow{
+    transform:scale(1.3);
+    box-shadow:0 0 160px white;
+}
+
+/* STARS */
+.star{
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* HEADING */
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:55px;
+    margin-top:120px;
+}
+
+/* ENVELOPE */
+.envelope{
+    width:340px;
+    height:210px;
+    background:#c9ada7;
+    margin:40px auto;
+    position:relative;
+    border-radius:6px;
+}
+
+/* FLAP */
+.flap{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-bottom:110px solid #9a8c98;
+    top:-110px;
+    left:0;
+    transform-origin:top;
+    transition:transform 1.5s ease;
+}
+
+/* LETTER INSIDE */
+.letter{
+    width:300px;
+    height:180px;
+    background:white;
+    color:black;
+    position:absolute;
+    top:15px;
+    left:20px;
+    padding:15px;
+    box-sizing:border-box;
+    transform:translateY(100%);
+    transition:transform 1.5s ease, opacity 1.5s ease;
+    font-size:14px;
+    opacity:0;
+    overflow:auto;
+}
+
+/* OPEN ANIMATION */
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+.open .letter{
+    transform:translateY(-75%);
+    opacity:1;
+}
+
+/* LANTERNS */
+.lantern{
+    position:fixed;
+    bottom:-60px;
+    font-size:30px;
+    animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+    to{transform:translateY(-120vh);}
+}
+
+/* PETALS */
+.petal{
+    position:fixed;
+    top:-10px;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{transform:translateY(100vh);}
+}
+
+/* FIREWORK */
+.firework{
+    position:fixed;
+    width:8px;
+    height:8px;
+    background:gold;
+    border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    to{transform:scale(20);opacity:0;}
+}
+
+/* BUTTONS */
+button{
+    padding:12px 25px;
+    margin:20px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yesBtn{background:#ff4d6d;color:white;}
+.noBtn{background:gray;color:white;}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="moon" id="moon"></div>
+
+<h1>My Dearest Zunera Amber 🤍</h1>
+
+<div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+        zunera you are light in my world full darkness <br><br>
+        i could imagine a world without you <br><br>
+        i love you and i will love you always <br><br>
+        with love <br>
+        your husband <br>
+        mohammed junaith 🤍
+    </div>
+</div>
+
+<button class="yesBtn" onclick="qubool()">Qubool Hai 🤍</button>
+<button class="noBtn" onclick="alert('Mujhe yaqeen hai aapka jawab sirf Qubool Hai hi hoga 🤍')">Think Again</button>
+
+<audio id="tasbeeh" src="tasbeeh.mp3"></audio>
+<audio id="nasheed" src="nasheed.mp3" loop autoplay></audio>
+
+<script>
+
+/* CREATE STARS */
+for(let i=0;i<120;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=(Math.random()*2+1)+"s";
+    document.body.appendChild(star);
+}
+
+/* FALLING PETALS */
+function createPetal(){
+    let petal=document.createElement("div");
+    petal.className="petal";
+    petal.innerHTML="🌹";
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),5000);
+}
+setInterval(createPetal,300);
+
+/* MAIN PROPOSAL MAGIC */
+function qubool(){
+
+    document.getElementById("tasbeeh").play();
+
+    // Fireworks
+    for(let i=0;i<30;i++){
+        let fire=document.createElement("div");
+        fire.className="firework";
+        fire.style.top=Math.random()*100+"vh";
+        fire.style.left=Math.random()*100+"vw";
+        document.body.appendChild(fire);
+        setTimeout(()=>fire.remove(),1000);
+    }
+
+    // Moon Glow
+    document.getElementById("moon").classList.add("moon-glow");
+
+    // Lanterns
+    for(let i=0;i<15;i++){
+        let lantern=document.createElement("div");
+        lantern.className="lantern";
+        lantern.innerHTML="🏮";
+        lantern.style.left=Math.random()*100+"vw";
+        document.body.appendChild(lantern);
+        setTimeout(()=>lantern.remove(),6000);
+    }
+
+    // Open Letter After 2 Seconds
+    setTimeout(()=>{
+        document.getElementById("envelope").classList.add("open");
+    },2000);
+}
+
+</script>
+
+</body>
+</html>
